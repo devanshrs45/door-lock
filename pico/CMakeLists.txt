@@ -35,7 +35,8 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(guestlock guestlock.c )
+add_executable(guestlock src/main.c )
+target_include_directories(guestlock PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 
 pico_set_program_name(guestlock "guestlock")
 pico_set_program_version(guestlock "0.1")
