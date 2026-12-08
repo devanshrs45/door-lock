@@ -35,7 +35,12 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(guestlock src/main.c )
+add_executable(guestlock
+    src/main.c
+    src/board/neopixel.c
+    src/board/buttons.c
+)
+pico_generate_pio_header(guestlock ${CMAKE_CURRENT_LIST_DIR}/src/board/ws2812.pio)
 target_include_directories(guestlock PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 
 pico_set_program_name(guestlock "guestlock")
@@ -47,7 +52,8 @@ pico_enable_stdio_usb(guestlock 1)
 
 # Add the standard library to the build
 target_link_libraries(guestlock
-        pico_stdlib)
+        pico_stdlib
+        hardware_pio)
 
 # Add the standard include files to the build
 target_include_directories(guestlock PRIVATE

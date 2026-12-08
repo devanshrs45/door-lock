@@ -1,11 +1,3 @@
-/*
-neopixel.c: use pio1, state machine 0 (pio0 stays free for the camera). Keep colours in an array. In
-show, first wait until at least 300 µs have passed since the last show (the bulbs only latch new colours
-after the line stays low that long). Build a 24-bit word in R,G,B order (or G,R,B if NEO_RGB_ORDER is 0)
-and put word << 8 into the FIFO, because the top 24 bits are sent. Then wait for the FIFO to empty plus
-about 40 µs.
-*/
-
 #include "neopixel.h"
 #include "config.h"
 #include "pico/stdlib.h"
@@ -19,7 +11,7 @@ static absolute_time_t s_last_show;
 
 void neopixel_init(void) {
     uint offset = pio_add_program(s_pio, &ws2812_program);
-    ws2812_program_init(s_pio, s_sm, offset, NEO_PIN, 800000.0f);
+    ws2812_program_init(s_pio, s_sm, offset, PIN_NEOPIXEL, 800000.0f);
     s_last_show = get_absolute_time();
     neopixel_set(0, 0, 0, 0);
     neopixel_set(1, 0, 0, 0);
