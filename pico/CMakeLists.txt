@@ -36,9 +36,10 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(guestlock
-    src/main.c
+    tests/stage1_demo.c
     src/board/neopixel.c
     src/board/buttons.c
+    src/core/feedback.c
 )
 pico_generate_pio_header(guestlock ${CMAKE_CURRENT_LIST_DIR}/src/board/ws2812.pio)
 target_include_directories(guestlock PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
