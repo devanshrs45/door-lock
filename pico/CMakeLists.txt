@@ -36,7 +36,7 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(guestlock
-    tests/stage1_demo.c
+    src/main.c
     src/board/neopixel.c
     src/board/buttons.c
     src/core/feedback.c
